@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tanushree Prajapati | Portfolio</title>
+    <style>
+        :root {
+            --bg-color: #0d1117;
+            --card-bg: #161b22;
+            --accent-color: #58a6ff;
+            --text-main: #c9d1d9;
+            --text-muted: #8b949e;
+            --border-color: #30363d;
+            --terminal-green: #238636;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        /* Terminal Hero Section */
+        .terminal {
+            background-color: #010409;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+            padding: 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .terminal-header {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #21262d;
+            padding-bottom: 10px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        .dot-r { background-color: #f85149; }
+        .dot-y { background-color: #f0883e; }
+        .dot-g { background-color: #56d364; }
+
+        .terminal-body {
+            font-size: 14px;
+            color: #79c0ff;
+        }
+
+        .cmd { color: var(--text-main); }
+        .keyword { color: #ff7b72; }
+        .string { color: #a5d6ff; }
+        .comment { color: var(--text-muted); }
+
+        /* Navigation / Identity Links */
+        .profile-links {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .btn {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--accent-color);
+            padding: 8px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .btn:hover {
+            background-color: #21262d;
+            border-color: var(--accent-color);
+        }
+
+        /* Section Formatting */
+        h2 {
+            font-size: 20px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 8px;
+            margin-bottom: 20px;
+            color: var(--text-main);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        /* Project Display Cards */
+        .project-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+
+        .project-title-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .project-title {
+            font-size: 18px;
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+
+        .project-tag {
+            font-family: monospace;
+            background-color: #1f6feb;
+            color: white;
+            font-size: 12px;
+            padding: 2px 8px;
+            border-radius: 20px;
+        }
+
+        .project-desc {
+            color: var(--text-main);
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        /* Interactive Elements */
+        .interactive-zone {
+            margin-top: 15px;
+            border-top: 1px dashed var(--border-color);
+            padding-top: 15px;
+        }
+
+        .game-box {
+            background: #010409;
+            padding: 15px;
+            border-radius: 4px;
+            font-family: monospace;
+            text-align: center;
+        }
+
+        .game-input {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 5px;
+            width: 60px;
+            text-align: center;
+            border-radius: 4px;
+            margin-right: 10px;
+        }
+
+        .game-btn {
+            background: var(--terminal-green);
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .game-feedback {
+            margin-top: 10px;
+            font-size: 13px;
+            color: #56d364;
+        }
+
+        .flowchart-box {
+            display: none;
+            background: #010409;
+            padding: 15px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 12px;
+            color: #ff7b72;
+            white-space: pre;
+            overflow-x: auto;
+        }
+
+        /* Psychological Standout Block */
+        .narrative-box {
+            background: linear-gradient(135deg, #161b22 0%, #0d1117 100%);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--accent-color);
+            padding: 20px;
+            border-radius: 0 6px 6px 0;
+            font-style: italic;
+        }
+
+        /* Grid Framework for Skills/Achievements */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .grid-item {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        .metric {
+            font-size: 24px;
+            font-weight: bold;
+            color: #56d364;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="terminal">
+            <div class="terminal-header">
+                <div class="dot dot-r"></div>
+                <div class="dot dot-y"></div>
+                <div class="dot dot-g"></div>
+            </div>
+            <div class="terminal-body">
+                <p class="comment"># Initializing backend operational profile...</p>
+                <p class="cmd">$ cat tanushree.json</p>
+                <p>{</p>
+                <p>&nbsp;&nbsp;<span class="keyword">"name"</span>: <span class="string">"Tanushree Prajapati"</span>,</p>
+                <p>&nbsp;&nbsp;<span class="keyword">"role"</span>: <span class="string">"Full-Stack Developer & CSE Student @ NIT Raipur"</span>,</p>
+                <p>&nbsp;&nbsp;<span class="keyword">"core_focus"</span>: [<span class="string">"Data Structures"</span>, <span class="string">"Backend Logic"</span>, <span class="string">"Human Behavior"</span>],</p>
+                <p>&nbsp;&nbsp;<span class="keyword">"mindset"</span>: <span class="string">"Building deterministic architectures; analyzing human decision patterns."</span></p>
+                <p>}</p>
+                <p class="cmd">$ locate --skills</p>
+                <p style="color: var(--text-main);">&gt; C++, Python, SQL, HTML, CSS, MySQL, Git, Linux</p>
+                <p class="cmd">$ _</p>
+            </div>
+        </div>
+
+        <div class="profile-links">
+            <a class="btn" href="https://www.linkedin.com/in/tanushree-prajapati-b03a85374" target="_blank">🔗 LinkedIn Profile</a>
+            <a class="btn" href="https://github.com/tanupjt123-sys" target="_blank">🐙 GitHub System</a>
+            <a class="btn" href="#" onclick="alert('LeetCode link placeholder'); return false;">💡 LeetCode</a>
+        </div>
+
+        <div class="section">
+            <h2>Engineering Systems & Human Behavior</h2>
+            <div class="narrative-box">
+                "As a Computer Science Engineer, my focus centers on designing deterministic backend architectures that run with flawless precision. But code only solves half the problem. My deep interest in reading psychological books provides a unique foundation for full-stack engineering—allowing me to analyze UX friction, user system interactions, and behavioral constraints just as critically as database deadlocks."
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Proof of Work (Projects)</h2>
+            
+            <div class="project-card">
+                <div class="project-title-row">
+                    <div class="project-title">Student Record Management System</div>
+                    <div class="project-tag">C++</div>
+                </div>
+                <div class="project-desc">
+                    An enterprise-structured console application designed to securely store, modify, and delete customer/student transaction schemas. Implemented custom data layers using core OOP loops to isolate data execution structures securely.
+                </div>
+                <button class="btn" onclick="toggleFlowchart()">Toggle Program Logic Flowchart</button>
+                <div class="interactive-zone">
+                    <div id="flowchart" class="flowchart-box">[Main Menu Execution Loop]
+   │
+   ├──► [Input Option] ──► Validate Permissions
+   │                        │
+   │                        ├──► [Case 1: Create] ──► Inject Array Stream
+   │                        ├──► [Case 2: Update] ──► Reference Memory Pointer
+   │                        └──► [Case 3: Delete] ──► Shift Structural Index
+   ▼
+[Memory Flushed & Stream Saved to Disk Securely]</div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-title-row">
+                    <div class="project-title">Dynamic Number Guessing Game</div>
+                    <div class="project-tag">C++</div>
+                </div>
+                <div class="project-desc">
+                    An algorithmic implementation exploring structural pseudo-randomization routines. Built utilizing the standard libraries to manage game state matrices combined with conditional execution loops.
+                </div>
+                <div class="interactive-zone">
+                    <p class="comment" style="margin-bottom: 8px;">// Interactive Logic Test: Try playing the compiled C++ algorithm logic directly below:</p>
+                    <div class="game-box">
+                        <span style="color: var(--accent-color);">System generated a target context integer (1-20).</span><br><br>
+                        <input type="number" id="userGuess" class="game-input" placeholder="1-20">
+                        <button class="game-btn" onclick="playMiniGame()">Verify Logic</button>
+                        <div id="gameOutput" class="game-feedback">System status: Awaiting variable declaration...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Key Metrics & Capabilities</h2>
+            <div class="grid">
+                <div class="grid-item">
+                    <div class="metric">97.3%</div>
+                    <div style="font-size: 13px; margin-top: 5px; color: var(--text-muted);">JEE Mains Logical Examination Percentile</div>
+                </div>
+                <div class="grid-item">
+                    <div class="metric">Robotics</div>
+                    <div style="font-size: 13px; margin-top: 5px; color: var(--text-muted);">Technocracy Club Hardware Workshop System Design</div>
+                </div>
+                <div class="grid-item">
+                    <div class="metric">NIT Raipur</div>
+                    <div style="font-size: 13px; margin-top: 5px; color: var(--text-muted);">B.Tech Computer Science Class of 2029</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Project 1 Logic Toggle
+        function toggleFlowchart() {
+            var box = document.getElementById("flowchart");
+            box.style.display = (box.style.display === "block") ? "none" : "block";
+        }
+
+        // Project 2 Live Simulated Variable Engine
+        const targetNumber = Math.floor(Math.random() * 20) + 1;
+        function playMiniGame() {
+            const inputVal = parseInt(document.getElementById("userGuess").value);
+            const output = document.getElementById("gameOutput");
+            
+            if (isNaN(inputVal) || inputVal < 1 || inputVal > 20) {
+                output.innerText = "Error: Input out of execution boundaries (Choose 1-20).";
+                output.style.color = "#f85149";
+                return;
+            }
+            
+            if (inputVal === targetNumber) {
+                output.innerText = "Success: Target matched! Conditional parameters verified successfully.";
+                output.style.color = "#56d364";
+            } else if (inputVal > targetNumber) {
+                output.innerText = "Feedback: Output context evaluation too high. Modify input vector down.";
+                output.style.color = "#f0883e";
+            } else {
+                output.innerText = "Feedback: Output context evaluation too low. Modify input vector up.";
+                output.style.color = "#f0883e";
+            }
+        }
+    </script>
+</body>
+</html>
